@@ -6,7 +6,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description"
     content="Portfolio of Favour Alofe, a Third-Year Computer Science (BSc) student at Wilfrid Laurier University.">
-  <title>Favour Alofe | Software Engineer</title>
+  <title>Favour Alofe | Aspiring Software Engineer</title>
+
+  <!-- Set the theme before the page is drawn, so dark mode never flashes light -->
+  <script>
+    (function () {
+      let saved = null;
+      try { saved = localStorage.getItem("theme"); } catch (e) { /* storage blocked */ }
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
+    })();
+  </script>
+
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://favouralofe.github.io/">
+  <meta property="og:title" content="Favour Alofe | Aspiring Software Engineer">
+  <meta property="og:description"
+    content="Third-year Computer Science student at Wilfrid Laurier University, looking for 2027 internships.">
+  <meta property="og:image" content="https://favouralofe.github.io/images/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="stylesheet" href="./style.css">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,6 +45,7 @@
       <div class="nav-links">
         <a href="#about">About</a>
         <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
         <a href="mailto:favouralofe@proton.me">Contact Me</a>
       </div>
@@ -41,6 +62,8 @@
         Third-Year Computer Science (BSc) Student @ Wilfrid Laurier University with a passion for backend
         development, systems programming, and digital craftsmanship.
       </p>
+      <p class="looking-for"><strong>Looking for:</strong> 2027 internships in backend development, software
+        engineering, and AI.</p>
       <a href="https://drive.proton.me/urls/EVJVDZEDH0#jTVBhPyvnOPs" target="_blank" rel="noopener noreferrer"
         class="btn-primary">View Resume
         (PDF)</a>
@@ -53,8 +76,32 @@
       <div class="card">
         <h4>Wilfrid Laurier University - Computer Science (BSc)</h4>
         <p class="mono-text date">Expected Graduation: June 2028</p>
-        <p>Currently entering my third year, focusing on data structures, algorithms, and systems-level programming.</p>
+        <p>Currently in my third year, focusing on data structures, algorithms, and systems-level programming.</p>
       </div>
+    </section>
+
+    <hr>
+
+    <section id="skills">
+      <h3>Skills</h3>
+      <dl class="card skills-list">
+        <div>
+          <dt class="mono-text">Languages</dt>
+          <dd>Python, SQL, Java, C/C++, TypeScript</dd>
+        </div>
+        <div>
+          <dt class="mono-text">Databases</dt>
+          <dd>PostgreSQL, SQLite, NoSQL</dd>
+        </div>
+        <div>
+          <dt class="mono-text">Frameworks &amp; Libraries</dt>
+          <dd>Spring Boot, JUnit, React, Next.js, Tailwind CSS</dd>
+        </div>
+        <div>
+          <dt class="mono-text">Developer Tools</dt>
+          <dd>Git/GitHub, Docker, GitHub Actions, Testcontainers, Valgrind</dd>
+        </div>
+      </dl>
     </section>
 
     <hr>
@@ -64,52 +111,95 @@
       <p class="subtitle">In The Workshop...</p>
 
       <div class="project-grid">
-        <div class="card">
-          <h4>CanonGraph</h4>
-          <p class="mono-text tech-stack">TypeScript &bull; Next.js &bull; React &bull; Tailwind CSS &bull; SQLite
-            &bull; OpenAI API</p>
-          <p> An AI continuity tracker that lets writers question their own scripts instead of re-reading them. Every
-            answer
-            cites the scene it came from and flags contradictions.</p>
-          <a href="https://github.com/FavourAlofe/canongraph" target="_blank" rel="noopener noreferrer"
-            class="btn-primary btn-small">View Code</a>
+        <div class="card card-featured">
+          <div>
+            <h4>Banking Ledger API</h4>
+            <p class="mono-text tech-stack">Java 21 &bull; Spring Boot &bull; PostgreSQL &bull; Docker</p>
+            <p>An append-only ledger API that records a matching debit and credit for every transfer. Row locks stop
+              simultaneous transfers from overdrawing an account or deadlocking, and idempotency keys make retries safe.</p>
+            <div class="card-links">
+              <a href="https://github.com/FavourAlofe/banking-ledger-api" target="_blank" rel="noopener noreferrer"
+                class="btn-primary btn-small">View Code</a>
+            </div>
+          </div>
+          <figure class="card-code">
+            <figcaption>From the tests: 20 threads each try to move $10 out of a $100 account</figcaption>
+            <pre tabindex="0"><code>assertThat(successes.get()).isEqualTo(10);
+assertThat(shortages.get()).isEqualTo(10);
+assertThat(reload(source).getBalance())
+    .isEqualByComparingTo("0.00");
+assertThat(reload(destination).getBalance())
+    .isEqualByComparingTo("100.00");</code></pre>
+          </figure>
         </div>
 
         <div class="card">
+          <img class="card-media" src="./images/canongraph.jpg" width="1264" height="790" loading="lazy"
+            alt="CanonGraph answering a question about a script, with cited scenes and a flagged continuity error">
+          <h4>CanonGraph</h4>
+          <p class="mono-text tech-stack">TypeScript &bull; Next.js &bull; React &bull; Tailwind CSS &bull; SQLite
+            &bull; OpenAI API</p>
+          <p>An AI continuity tracker that lets writers question their own scripts instead of re-reading them. Every
+            answer cites the scene it came from and flags contradictions.</p>
+          <div class="card-links">
+            <a href="https://canongraph-alpha.vercel.app/" target="_blank" rel="noopener noreferrer"
+              class="btn-primary btn-small">Live Demo</a>
+            <a href="https://github.com/FavourAlofe/canongraph" target="_blank" rel="noopener noreferrer"
+              class="btn-primary btn-small">View Code</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <figure class="card-code">
+            <figcaption>Output of the built-in help command</figcaption>
+            <pre tabindex="0"><code>Favour's Shell (fsh)!
+Type program names and arguments, and hit enter.
+The following commands are built-in:
+  cd
+  pwd
+  help
+  exit
+Use the 'man' command for information on other programs.</code></pre>
+          </figure>
+          <h4>Unix Shell</h4>
+          <p class="mono-text tech-stack">C &bull; POSIX APIs</p>
+          <p>A Unix-like shell in C that reads and tokenizes commands, runs its own builtins, and launches other
+            programs with fork(), execvp() and waitpid().</p>
+          <div class="card-links">
+            <a href="https://github.com/FavourAlofe/unix-shell" target="_blank" rel="noopener noreferrer"
+              class="btn-primary btn-small">View Code</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <img class="card-media" src="./images/t1cue.jpg" width="800" height="500" loading="lazy"
+            alt="T1Cue welcome screen describing a private meal timer">
           <h4>T1Cue</h4>
           <p class="mono-text tech-stack">TypeScript &bull; Next.js &bull; React &bull; Tailwind CSS &bull; OpenAI API
             &bull; Vercel</p>
           <p>A private meal timer and macro journal designed around type 1 diabetes routines, with AI photo estimates
             and site change reminders. Built with Next.js and TypeScript.</p>
-          <a href="https://github.com/FavourAlofe/t1cue" target="_blank" rel="noopener noreferrer"
-            class="btn-primary btn-small">View Code</a>
+          <div class="card-links">
+            <a href="https://t1cue.vercel.app/" target="_blank" rel="noopener noreferrer"
+              class="btn-primary btn-small">Live Demo</a>
+            <a href="https://github.com/FavourAlofe/t1cue" target="_blank" rel="noopener noreferrer"
+              class="btn-primary btn-small">View Code</a>
+          </div>
         </div>
 
         <div class="card">
+          <img class="card-media" src="./images/platenudge.jpg" width="896" height="560" loading="lazy"
+            alt="PlateNudge suggesting a chicken rice bowl for dinner">
           <h4>PlateNudge</h4>
           <p class="mono-text tech-stack">Next.js &bull; React &bull; TypeScript &bull; Tailwind CSS</p>
           <p>A meal picker that learns what you like and suggests breakfast, lunch or dinner in one tap. Built with
             Next.js and TypeScript, with offline support and no sign-up.</p>
-          <a href="https://github.com/FavourAlofe/platenudge" target="_blank" rel="noopener noreferrer"
-            class="btn-primary btn-small">View Code</a>
-        </div>
-
-        <div class="card">
-          <h4>Banking Ledger API</h4>
-          <p class="mono-text tech-stack">Java 21 &bull; Spring Boot &bull; PostgreSQL &bull; Docker</p>
-          <p>Built an append-only banking ledger API for moving money between accounts. Each transfer is one journal
-            composed of a debit and credit transaction.</p>
-          <a href="https://github.com/FavourAlofe/banking-ledger-api" target="_blank" rel="noopener noreferrer"
-            class="btn-primary btn-small">View Code</a>
-        </div>
-
-        <div class="card">
-          <h4>Unix Shell</h4>
-          <p class="mono-text tech-stack">C &bull; POSIX APIs</p>
-          <p>A Unix-like shell in C that tokenizes commands, runs builtins, and launches programs with fork and execvp.
-            Built with a Makefile and Valgrind to check for memory leaks.</p>
-          <a href="https://github.com/FavourAlofe/unix-shell" target="_blank" rel="noopener noreferrer"
-            class="btn-primary btn-small">View Code</a>
+          <div class="card-links">
+            <a href="https://platenudge-seven.vercel.app/" target="_blank" rel="noopener noreferrer"
+              class="btn-primary btn-small">Live Demo</a>
+            <a href="https://github.com/FavourAlofe/platenudge" target="_blank" rel="noopener noreferrer"
+              class="btn-primary btn-small">View Code</a>
+          </div>
         </div>
       </div>
     </section>

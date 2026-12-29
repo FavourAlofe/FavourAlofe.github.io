@@ -1,19 +1,11 @@
 const footerYear = document.getElementById("current-year");
 footerYear.textContent = new Date().getFullYear();
 
-// visual theme
+// visual theme (the starting theme is set by the inline script in index.html's <head>)
 const themeToggleBtn = document.getElementById("theme-toggle");
-const currentTheme = localStorage.getItem("theme")
 
-const prefersDarkTheme = window.matchMedia("(prefers-color-scheme: dark)").matches;
-
-if (currentTheme === "dark" || (!currentTheme && prefersDarkTheme)) {
-  document.documentElement.setAttribute("data-theme", "dark");
-  themeToggleBtn.textContent = "☀️";
-} else {
-  document.documentElement.setAttribute("data-theme", "light");
-  themeToggleBtn.textContent = "🌙";
-}
+themeToggleBtn.textContent =
+  document.documentElement.getAttribute("data-theme") === "dark" ? "☀️" : "🌙";
 
 themeToggleBtn.addEventListener("click", () => {
   let theme = document.documentElement.getAttribute("data-theme");
